@@ -1,1515 +1,310 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joel Balagué · AI360Layer, GoDiet y MagicAd.ai</title>
-  <meta name="description" id="meta-description" content="Founder de AI360Layer, OpenAI Select Partner, GoDiet y MagicAd.ai: productos de IA orientados a resultados medibles y decisiones de negocio.">
+  <title data-en="Joel Balagué — Founder, product leader and industrial engineer">Joel Balagué — Emprendedor, directivo e ingeniero industrial</title>
+  <meta name="description" content="Lidero Apps &amp; Home en Mad Dogg Athletics y fundé AI360Layer, OpenAI Select Partner. Mi certificación personal es OpenAI Consultative Solutions Practitioner." data-en-content="I lead Apps &amp; Home at Mad Dogg Athletics and founded AI360Layer, an OpenAI Select Partner. I hold the OpenAI Consultative Solutions Practitioner credential.">
   <link rel="canonical" href="https://joelbalague.com/">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-  <meta property="og:title" id="meta-og-title" content="Joel Balagué · AI360Layer, GoDiet y MagicAd.ai">
-  <meta property="og:description" id="meta-og-description" content="Productos de IA, iOS y marketing orientados a resultados medibles y decisiones de negocio.">
-  <meta property="og:image" content="https://joelbalague.com/og.jpg">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://joelbalague.com/">
+  <meta property="og:title" content="Joel Balagué — Emprendedor, directivo e ingeniero industrial">
+  <meta property="og:description" content="Fundador de AI360Layer, OpenAI Select Partner. Certificación personal de Joel Balagué en OpenAI Consultative Solutions Practitioner.">
+  <meta property="og:image" content="https://joelbalague.com/img/joel-balague.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Joel Balagué · Barcelona">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" id="meta-twitter-title" content="Joel Balagué · AI360Layer, GoDiet y MagicAd.ai">
-  <meta name="twitter:description" id="meta-twitter-description" content="Productos de IA, iOS y marketing orientados a resultados medibles y decisiones de negocio.">
-  <meta name="theme-color" content="#f5f7fb">
-  <link rel="icon" href="/favicon.ico">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #f5f7fb;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0f766e;
-      --accent-strong: #0b5a54;
-      --line: #dbe3ee;
-      --chip: #e9eef8;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      --radius: 16px;
-      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: "Manrope", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      color: var(--text);
-      background:
-        radial-gradient(1100px 480px at 15% -15%, rgba(147, 197, 253, 0.35), transparent 60%),
-        radial-gradient(980px 460px at 100% -20%, rgba(153, 246, 228, 0.35), transparent 62%),
-        var(--bg);
-      font: 16px/1.6 var(--sans);
-      scroll-behavior: smooth;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus,
-    button:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      border-radius: 10px;
-    }
-
-    :target {
-      scroll-margin-top: 92px;
-    }
-
-    .wrap {
-      width: min(1100px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: saturate(1.4) blur(10px);
-      background: color-mix(in srgb, var(--bg) 88%, #ffffff 12%);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 12px 0;
-    }
-
-    .brand {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 14px;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: 600 12px/1 var(--mono);
-      padding: 9px 12px;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .lang-btn.active {
-      color: #ffffff;
-      background: var(--accent);
-    }
-
-    main {
-      padding: 30px 0 72px;
-    }
-
-    section {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 34px;
-    }
-
-    .hero {
-      padding: 42px 34px;
-    }
-
-    .kicker {
-      display: inline-block;
-      font: 500 11px/1.2 var(--mono);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(15, 118, 110, 0.09);
-      border: 1px solid rgba(15, 118, 110, 0.24);
-      border-radius: 999px;
-      padding: 8px 12px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 860px;
-      font-size: clamp(30px, 5vw, 50px);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      margin: 16px 0 0;
-      max-width: 780px;
-      font-size: clamp(17px, 2vw, 20px);
-      color: var(--muted);
-    }
-
-    .cta-row {
-      margin-top: 24px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid transparent;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.26);
-    }
-
-    .btn.primary:hover {
-      background: var(--accent-strong);
-      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.32);
-    }
-
-    .btn.secondary {
-      background: #ffffff;
-      border-color: var(--line);
-      color: var(--text);
-    }
-
-    h2 {
-      margin: 0;
-      font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    .section-intro {
-      margin-top: 12px;
-      color: var(--muted);
-      max-width: 760px;
-      font-size: 17px;
-    }
-
-    .maddogg-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(15, 118, 110, 0.04), rgba(15, 23, 42, 0.02));
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .maddogg-main-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .maddogg-main-head-copy {
-      min-width: 0;
-    }
-
-    .maddogg-main h2 {
-      margin: 10px 0 0;
-      font-size: clamp(26px, 3.2vw, 34px);
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    .maddogg-main p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .maddogg-list {
-      margin: 14px 0 0;
-      padding-left: 18px;
-      color: var(--text);
-    }
-
-    .maddogg-list li {
-      margin: 6px 0;
-    }
-
-    .maddogg-brand-row {
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand-logo-wrap {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      width: 102px;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 10px;
-      background: #ffffff;
-    }
-
-    .brand-logo {
-      width: 100%;
-      max-width: 82px;
-      max-height: 22px;
-      object-fit: contain;
-    }
-
-    .maddogg-note {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font: 500 11px/1.4 var(--mono);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      text-align: left;
-    }
-
-    .maddogg-gallery {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .maddogg-media {
-      margin: 0;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f4f7fb;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-    }
-
-    .maddogg-media img {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: #eef3fb;
-    }
-
-    .maddogg-media figcaption {
-      margin: 0;
-      padding: 9px 10px 10px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      background: #ffffff;
-      font: 500 10px/1.4 var(--mono);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .featured-project {
-      overflow: hidden;
-      padding: 0;
-    }
-
-    .featured-project-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 24px;
-      align-items: center;
-      padding: 34px;
-    }
-
-    .featured-project-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .featured-project-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      color: #ffffff;
-      background: #2f4a3d;
-      font: 700 13px/1 var(--mono);
-    }
-
-    .featured-project h2 {
-      margin: 0;
-      font-size: 36px;
-      line-height: 1.12;
-    }
-
-    .featured-project p {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .openai-partner-proof {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 20px;
-      padding: 14px 0 15px;
-      border-top: 1px solid var(--line);
-    }
-
-    .openai-partner-badge {
-      display: block;
-      width: 104px;
-      height: auto;
-      flex: 0 0 auto;
-    }
-
-    .openai-partner-copy {
-      display: grid;
-      gap: 3px;
-    }
-
-    .openai-partner-copy strong {
-      color: var(--text);
-      font-size: 14px;
-      line-height: 1.35;
-    }
-
-    .openai-partner-copy span {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .openai-credential {
-      display: grid;
-      grid-template-columns: 132px minmax(0, 1fr);
-      gap: 16px;
-      align-items: center;
-      padding: 15px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .openai-credential-preview {
-      display: block;
-      overflow: hidden;
-      background: #f3f6fb;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-
-    .openai-credential-preview img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .openai-credential-copy {
-      min-width: 0;
-    }
-
-    .openai-credential-kicker {
-      display: block;
-      color: var(--accent);
-      font: 600 10px/1.2 var(--mono);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .openai-credential-copy strong {
-      display: block;
-      margin-top: 5px;
-      color: var(--text);
-      font-size: 14px;
-      line-height: 1.35;
-    }
-
-    .openai-credential-copy p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .openai-credential-link {
-      display: inline-block;
-      margin-top: 8px;
-      color: var(--accent-strong);
-      border-bottom: 1px solid currentColor;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .openai-credential-link::after {
-      margin-left: 5px;
-      content: "\2197";
-    }
-
-    .openai-credential-link:hover {
-      color: var(--accent);
-    }
-
-    .featured-list {
-      margin: 16px 0 0;
-      padding-left: 18px;
-      color: var(--text);
-    }
-
-    .featured-list li {
-      margin: 6px 0;
-    }
-
-    .featured-visual {
-      margin: 0;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f3f0e9;
-    }
-
-    .featured-shot {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: #f3f0e9;
-    }
-
-    .featured-caption {
-      margin: 0;
-      padding: 9px 12px 10px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      background: #ffffff;
-      font: 500 11px/1.4 var(--mono);
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 22px;
-    }
-
-    .project-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.01), rgba(15, 23, 42, 0.03));
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      min-height: 320px;
-    }
-
-    .chip {
-      width: fit-content;
-      font: 500 11px/1.3 var(--mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: var(--chip);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 10px;
-    }
-
-    .project-card h3 {
-      margin: 12px 0 6px;
-      font-size: 24px;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-    }
-
-    .project-card p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .project-list {
-      margin: 14px 0 0;
-      padding-left: 18px;
-      color: var(--text);
-    }
-
-    .project-list li {
-      margin: 6px 0;
-    }
-
-    .project-visual {
-      margin: 16px 0 0;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f3f6fb;
-    }
-
-    .project-shot {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: #eef3fb;
-    }
-
-    .project-caption {
-      margin: 0;
-      padding: 9px 12px 10px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      background: #ffffff;
-      font: 500 11px/1.4 var(--mono);
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-
-    .project-link {
-      margin-top: 16px;
-      color: var(--accent);
-      font-weight: 700;
-      width: fit-content;
-      border-bottom: 1px solid rgba(15, 118, 110, 0.36);
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .project-link:hover {
-      color: var(--accent-strong);
-      border-color: rgba(11, 90, 84, 0.5);
-    }
-
-    .linkedin-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 22px;
-    }
-
-    .linkedin-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.01), rgba(15, 23, 42, 0.03));
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      min-height: 220px;
-    }
-
-    .linkedin-card h3 {
-      margin: 12px 0 8px;
-      font-size: 20px;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-    }
-
-    .linkedin-card p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .linkedin-card .project-link {
-      margin-top: auto;
-      padding-top: 14px;
-    }
-
-    .profile-content {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    .profile-content p {
-      margin: 0;
-      font-size: 17px;
-      color: var(--muted);
-    }
-
-    .focus-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #ffffff;
-      padding: 18px;
-    }
-
-    .focus-card h3 {
-      margin: 0 0 10px;
-      font-size: 18px;
-    }
-
-    .focus-list {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .focus-list li {
-      margin: 6px 0;
-      color: var(--muted);
-    }
-
-    .contact-note {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    footer {
-      padding: 24px 0 42px;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    body.ready .reveal {
-      animation: fade-up 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    }
-
-    body.ready .stagger > * {
-      opacity: 0;
-      transform: translateY(12px);
-      animation: fade-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    }
-
-    body.ready .stagger > *:nth-child(1) { animation-delay: 0.05s; }
-    body.ready .stagger > *:nth-child(2) { animation-delay: 0.12s; }
-    body.ready .stagger > *:nth-child(3) { animation-delay: 0.19s; }
-
-    @keyframes fade-up {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 1024px) {
-      .featured-project-shell {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-content {
-        grid-template-columns: 1fr;
-      }
-
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .linkedin-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .brand {
-        width: 100%;
-        text-align: center;
-      }
-
-      .nav-links {
-        justify-content: center;
-      }
-
-      section,
-      .hero {
-        padding: 24px;
-      }
-
-      .featured-project {
-        padding: 0;
-      }
-
-      .featured-project-shell {
-        padding: 24px;
-      }
-
-      .maddogg-main-head {
-        flex-direction: column;
-      }
-
-      .maddogg-brand-row {
-        justify-content: flex-start;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .wrap {
-        width: calc(100% - 24px);
-      }
-
-      main {
-        padding-top: 18px;
-      }
-
-      .hero p,
-      .section-intro,
-      .profile-content p {
-        font-size: 16px;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .project-card {
-        min-height: 0;
-      }
-
-      .featured-project h2 {
-        font-size: 30px;
-      }
-
-      .openai-partner-proof {
-        align-items: flex-start;
-      }
-
-      .openai-partner-badge {
-        width: 88px;
-      }
-
-      .openai-credential {
-        grid-template-columns: 104px minmax(0, 1fr);
-        gap: 12px;
-      }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html,
-      body {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-
+  <meta name="theme-color" content="#101b29">
+  <link rel="icon" href="img/jb.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Joel Balagué",
-    "jobTitle": "Founder",
-    "description": "Founder de productos de IA como AI360Layer, GoDiet y MagicAd.ai. Desarrollo productos de iOS, inteligencia artificial y decision intelligence orientados a resultados medibles.",
-    "email": "mailto:joelbalague@mac.com",
-    "url": "https://joelbalague.com/",
-    "sameAs": [
-      "https://www.linkedin.com/in/joel-balague-85030423/"
-    ],
-    "knowsAbout": [
-      "iOS product development",
-      "AI-powered applications",
-      "AI business consulting",
-      "business decision intelligence",
-      "nutrition technology",
-      "marketing analytics",
-      "ROAS optimization",
-      "Shopify ecosystem"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://joelbalague.com/#joel",
+        "name": "Joel Balagué",
+        "alternateName": "Joel Balagué Cava",
+        "url": "https://joelbalague.com/",
+        "email": "mailto:joelbalague@mac.com",
+        "sameAs": ["https://www.linkedin.com/in/joel-balague-85030423/"],
+        "jobTitle": "Apps & Home Market Lead",
+        "worksFor": {"@type": "Organization", "name": "Mad Dogg Athletics"},
+        "knowsAbout": ["Digital product strategy", "Connected fitness", "Artificial intelligence", "iOS", "E-commerce"],
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "OpenAI Consultative Solutions Practitioner",
+          "creator": {"@type": "Organization", "name": "OpenAI"},
+          "datePublished": "2026-07-30",
+          "expires": "2027-07-30",
+          "url": "https://joelbalague.com/img/openai-consultative-solutions-practitioner-certificate.pdf"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "AI360Layer",
+        "url": "https://ai360layer.com/",
+        "description": "OpenAI Select Partner",
+        "memberOf": {"@type": "ProgramMembership", "programName": "OpenAI Partner Network"},
+        "founder": {"@id": "https://joelbalague.com/#joel"}
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Magicad",
+        "url": "https://magicad.ai/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "creator": {"@id": "https://joelbalague.com/#joel"}
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "GoDiet - Calorie Counter",
+        "url": "https://apps.apple.com/app/id6740051259",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "iOS, watchOS",
+        "creator": {"@id": "https://joelbalague.com/#joel"}
+      }
     ]
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "AI360Layer",
-    "serviceType": "AI business consulting",
-    "url": "https://ai360layer.com/",
-    "description": "OpenAI Select Partner dentro de la OpenAI Partner Network. Consultoría AI para convertir datos dispersos en decisiones accionables conectando herramientas, contexto y prioridades."
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "GoDiet - Calorie Counter",
-    "applicationCategory": "HealthApplication",
-    "operatingSystem": "iOS",
-    "url": "https://apps.apple.com/us/app/godiet-calorie-counter/id6740051259",
-    "description": "iOS app for nutrition tracking and weight loss, with AI-assisted food logging and an Eat better, not less approach."
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "MagicAd.ai",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "url": "https://magicad.ai",
-    "description": "AI-powered marketing analytics platform for Shopify brands focused on ROAS optimization."
-  }
-  </script>
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJVVHBLB24"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-NJVVHBLB24');
-  </script>
 </head>
-<body>
-  <header>
-    <div class="wrap nav" role="navigation" aria-label="Main navigation">
-      <a class="brand" href="#inicio">Joel Balagué</a>
-      <nav class="nav-links">
-        <a href="#inicio" data-i18n="nav_inicio">Inicio</a>
-        <a href="#maddogg" data-i18n="nav_maddogg">Mad Dogg</a>
-        <a href="#ai360layer" data-i18n="nav_ai360layer">AI360Layer</a>
-        <a href="#proyectos" data-i18n="nav_proyectos">Proyectos</a>
-        <a href="#linkedin" data-i18n="nav_linkedin">LinkedIn</a>
-        <a href="#perfil" data-i18n="nav_perfil">Perfil</a>
-        <a href="#contacto" data-i18n="nav_contacto">Contacto</a>
+<body id="inicio">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="monogram" viewBox="0 0 44 44">
+      <path d="M7 3h18v1.3c-4.9.4-5.8.8-5.8 4.1v19.2C19.2 37 15.9 42 8.3 42 4.2 42 1 39.9 1 36.9c0-1.6 1-2.8 2.6-2.8 3.9 0 2 6.4 6 6.4 3.7 0 4.6-4.2 4.6-10.7V8.4c0-3.3-.8-3.8-7.2-4.1Z"/>
+      <path fill-rule="evenodd" d="M20.8 9.2h9.1C37 9.2 41 12 41 16.4c0 3.6-2.7 6.1-7.3 7 6 .5 9.2 3.2 9.2 7.3 0 5.2-4.6 8.3-12.1 8.3h-14l.9-1.4c4.2-.3 5.2-.9 5.2-3.9V14.1c0-2.5-.3-3-2.1-3.5Zm6.7 1.5v12h1.7c4.7 0 7-1.9 7-6.1 0-3.9-2.3-5.9-7.1-5.9Zm0 13.5v10c0 2.4.9 3.3 3.5 3.3 4.5 0 6.8-2.5 6.8-6.6 0-4.5-2.9-6.7-8.3-6.7Z"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4.5 13.5 12 21l7.5-7.5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M2.5 12h19M14 4.5l7.5 7.5-7.5 7.5"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="award" viewBox="0 0 32 36">
+      <circle cx="16" cy="13" r="11"/>
+      <path d="m11.5 13 3 3 6-6M9 21.5 6 34l10-5 10 5-3-12.5"/>
+    </symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 8.4v10.1h3.1V9.4ZM6 4.3a1.8 1.8 0 1 0 .01 3.6A1.8 1.8 0 0 0 6 4.3Zm6.6 5.1h-3v10.1h3.1v-5c0-1.4.3-2.7 2-2.7 1.8 0 1.8 1.6 1.8 2.8v4.9h3.1V14c0-2.7-.5-4.8-3.8-4.8-1.5 0-2.6.8-3.1 1.6h-.1Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#perfil" data-en="Skip to content">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#inicio" aria-label="Joel Balagué"><svg aria-hidden="true"><use href="#monogram"/></svg></a>
+      <nav id="navigation" aria-label="Principal" data-en-label="Main">
+        <a href="#inicio" aria-current="location" data-en="Home">Inicio</a>
+        <a href="#trayectoria" data-en="Experience">Trayectoria</a>
+        <a href="#proyectos" data-en="Projects">Proyectos</a>
+        <a href="#linkedin" data-en="Writing">Publicaciones</a>
       </nav>
-      <div class="lang-switch" aria-label="Language switcher">
-        <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      <div class="tools">
+        <div class="languages" role="group" aria-label="Idioma" data-en-label="Language">
+          <button type="button" lang="es" aria-label="ES · Español" data-lang="es" aria-pressed="true">ES</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="en" aria-label="EN · English" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="button outline" href="#contacto"><span data-en="Let’s talk">Hablemos</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menú" data-en-label="Menu"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main id="inicio" class="wrap">
-    <section id="maddogg" class="reveal" aria-label="Mad Dogg Athletics">
-      <div class="maddogg-card">
-        <div class="maddogg-main">
-          <div class="maddogg-main-head">
-            <div class="maddogg-main-head-copy">
-              <span class="chip" data-i18n="maddogg_chip">Mad Dogg Athletics</span>
-              <h2 data-i18n="maddogg_title">Apps &amp; Home Market Lead en Mad Dogg Athletics</h2>
-            </div>
-            <div class="maddogg-brand-row" aria-label="Mad Dogg Athletics brands">
-              <div class="brand-logo-wrap">
-                <img class="brand-logo" src="img/logo-spinning.svg" alt="Logo de Spinning." data-i18n-alt="maddogg_logo_spinning_alt" loading="eager" decoding="async">
-              </div>
-              <div class="brand-logo-wrap">
-                <img class="brand-logo" src="img/logo-peakpilates.svg" alt="Logo de Peak Pilates." data-i18n-alt="maddogg_logo_peak_alt" loading="eager" decoding="async">
-              </div>
-            </div>
+  <main>
+    <section class="hero" id="perfil" aria-labelledby="name">
+      <picture class="panorama">
+        <source media="(max-width: 700px)" srcset="img/barcelona-mobile.webp">
+        <img src="img/barcelona.webp" width="1838" height="856" alt="" fetchpriority="high">
+      </picture>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-en="Industrial engineer · MBA · Entrepreneur">Ingeniero industrial · MBA · Emprendedor</p>
+          <h1 id="name">Joel Balagué</h1>
+          <p class="intro" data-en="I lead Apps &amp; Home at Mad Dogg Athletics. I founded AI360Layer to build AI software for business leaders.">Lidero Apps &amp; Home en Mad Dogg Athletics y soy fundador de AI360Layer, donde desarrollo software de IA para equipos directivos.</p>
+          <div class="actions">
+            <a class="button solid" href="#proyectos"><span data-en="View my projects">Ver mis proyectos</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="social" href="https://www.linkedin.com/in/joel-balague-85030423/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#in"/></svg>LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
-          <p data-i18n="maddogg_desc">Esta es mi actividad laboral principal: lidero el desarrollo del canal digital y de mercado en la categoría de Apps &amp; Home para las marcas de referencia del grupo.</p>
-          <ul class="maddogg-list">
-            <li data-i18n="maddogg_point_1">Gestión y crecimiento de iniciativas de producto y negocio digital.</li>
-            <li data-i18n="maddogg_point_2">Ejecución transversal entre marketing, operaciones y performance.</li>
-            <li data-i18n="maddogg_point_3">Enfoque en resultados de negocio sostenibles y de largo plazo.</li>
-          </ul>
-          <p class="maddogg-note" data-i18n="maddogg_logo_note">Spinning &amp; Peak Pilates · Mad Dogg Athletics</p>
         </div>
-        <div class="maddogg-gallery stagger" aria-label="Mad Dogg Athletics product visuals">
-          <figure class="maddogg-media">
-            <img
-              src="img/maddogg-spinning-studioconnect.png"
-              alt="Captura de Spinning StudioConnect."
-              data-i18n-alt="maddogg_image_spinning_alt"
-              loading="lazy"
-              decoding="async"
-            >
-            <figcaption data-i18n="maddogg_image_spinning_caption">Spinning StudioConnect · Connected bikes and on-screen classes.</figcaption>
-          </figure>
-          <figure class="maddogg-media">
-            <img
-              src="img/maddogg-peakpilates-studioconnect.png"
-              alt="Captura de Pilates StudioConnect."
-              data-i18n-alt="maddogg_image_peak_alt"
-              loading="lazy"
-              decoding="async"
-            >
-            <figcaption data-i18n="maddogg_image_peak_caption">Peak Pilates StudioConnect · Connected Pilates training experience.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero reveal">
-      <span class="kicker" data-i18n="hero_kicker">Founder · AI, iOS &amp; Business Products</span>
-      <h1 data-i18n="hero_title">Construyo productos de IA orientados a resultados: AI360Layer, GoDiet y MagicAd.ai.</h1>
-      <p data-i18n="hero_intro">Desarrollo productos digitales con enfoque práctico y medible: AI360Layer para decisiones de negocio con IA, GoDiet para seguimiento nutricional asistido por IA y MagicAd.ai para optimización de ROAS en Shopify.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://www.linkedin.com/in/joel-balague-85030423/" target="_blank" rel="noopener noreferrer" data-i18n="cta_linkedin">Escribirme por LinkedIn</a>
-        <a class="btn secondary" href="mailto:joelbalague@mac.com?subject=Website%20contact" data-i18n="cta_email">Enviar email</a>
-      </div>
-    </section>
-
-    <section id="ai360layer" class="featured-project reveal" aria-label="AI360Layer">
-      <div class="featured-project-shell">
-        <div>
-          <div class="featured-project-meta">
-            <span class="featured-project-mark" aria-hidden="true">360</span>
-            <span class="chip" data-i18n="ai360_chip">AI Business Layer</span>
-          </div>
-          <h2 data-i18n="ai360_title">AI360Layer</h2>
-          <p data-i18n="ai360_desc">Consultoría AI para convertir datos dispersos en decisiones accionables. Diseñamos una capa sobre las herramientas reales de la empresa para unir datos, contexto y prioridades en una cola clara de acciones.</p>
-          <div class="openai-partner-proof">
-            <img
-              class="openai-partner-badge"
-              src="img/openai-select-partner.svg"
-              width="375"
-              height="177"
-              alt="OpenAI Select Partner"
-              data-i18n-alt="ai360_partner_alt"
-              loading="eager"
-              decoding="async"
-            >
-            <div class="openai-partner-copy">
-              <strong data-i18n="ai360_partner_title">OpenAI Select Partner</strong>
-              <span data-i18n="ai360_partner_copy">Parte de la OpenAI Partner Network para construir, desplegar y escalar soluciones de IA de negocio de forma responsable y efectiva.</span>
-            </div>
-          </div>
-          <div class="openai-credential">
-            <a
-              class="openai-credential-preview"
-              href="img/openai-consultative-solutions-practitioner-certificate.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="img/openai-consultative-solutions-practitioner-certificate.png"
-                width="1200"
-                height="848"
-                alt="Certificado de OpenAI Consultative Solutions Practitioner otorgado a Joel Balagué."
-                data-i18n-alt="ai360_credential_alt"
-                loading="lazy"
-                decoding="async"
-              >
+        <div class="hero-foot">
+          <div class="highlights" role="group" aria-label="Credenciales de OpenAI" data-en-label="OpenAI credentials">
+            <a href="#openai" class="highlight">
+              <img src="img/openai.svg" width="40" height="40" alt="">
+              <span><small>AI360Layer</small>OpenAI Select Partner</span>
+              <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
             </a>
-            <div class="openai-credential-copy">
-              <span class="openai-credential-kicker" data-i18n="ai360_credential_kicker">Credencial individual</span>
-              <strong data-i18n="ai360_credential_title">OpenAI Consultative Solutions Practitioner</strong>
-              <p data-i18n="ai360_credential_copy">Formación de OpenAI completada por Joel Balagué a través del programa de partners, centrada en casos de uso de IA orientados a negocio.</p>
-              <a
-                class="openai-credential-link"
-                href="img/openai-consultative-solutions-practitioner-certificate.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="ai360_credential_link"
-              >Ver certificado</a>
-            </div>
+            <a href="img/openai-consultative-solutions-practitioner-certificate.pdf" class="highlight" target="_blank" rel="noopener noreferrer">
+              <svg class="award" aria-hidden="true"><use href="#award"/></svg>
+              <span><small data-en="Joel Balagué · Personal credential">Joel Balagué · Certificación personal</small>OpenAI Consultative Solutions Practitioner</span>
+              <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+            </a>
           </div>
-          <ul class="featured-list">
-            <li data-i18n="ai360_bullet_1">Conecta ERP, CRM, ecommerce, ads, finanzas y operaciones.</li>
-            <li data-i18n="ai360_bullet_2">Prioriza acciones con impacto en facturación, margen, caja y velocidad.</li>
-            <li data-i18n="ai360_bullet_3">Sprint de negocio AI para pasar de señales dispersas a decisiones visibles.</li>
-          </ul>
-          <div class="cta-row">
-            <a class="btn primary" href="https://ai360layer.com/" target="_blank" rel="noopener noreferrer" data-i18n="ai360_link">Visitar AI360Layer</a>
+          <div class="location">
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+            <span data-en="Barcelona, Spain">Barcelona, España</span>
+            <time id="clock"></time>
           </div>
         </div>
-        <figure class="featured-visual">
-          <img
-            class="featured-shot"
-            src="img/project-ai360layer-real.jpg"
-            alt="Captura de la home de AI360Layer."
-            data-i18n-alt="ai360_alt"
-            loading="eager"
-            decoding="async"
-          >
-          <figcaption class="featured-caption" data-i18n="ai360_caption">Captura real del producto (mayo 2026)</figcaption>
-        </figure>
       </div>
     </section>
 
-    <section id="proyectos" class="reveal">
-      <h2 data-i18n="projects_title">Proyectos</h2>
-      <p class="section-intro" data-i18n="projects_intro">Además de AI360Layer, dos productos enfocados en rendimiento: salud digital en iOS y optimización de marketing para ecommerce.</p>
+    <nav class="brands" aria-label="Empresas y productos" data-en-label="Companies and products">
+      <div class="wrap wordmarks">
+        <a href="#maddogg"><img class="mda" src="img/mad-dogg.png" alt="Mad Dogg Athletics" width="151" height="136"></a>
+        <a href="#spinning"><img class="spinning" src="img/logo-spinning.svg" alt="Spinning" width="324" height="57"></a>
+        <a href="#peakpilates"><img class="peak" src="img/logo-peakpilates.svg" alt="Peak Pilates" width="331" height="70"></a>
+        <a href="#ai360layer" class="layers"><img src="img/layers.svg" alt="" width="31" height="31">AI360Layer</a>
+        <a href="#magicad" class="magicad"><span aria-hidden="true">M</span>Magicad</a>
+        <a href="#godiet" class="godiet">GoDiet</a>
+      </div>
+    </nav>
 
-      <div class="project-grid stagger">
-        <article class="project-card">
-          <span class="chip" data-i18n="project1_chip">iOS App</span>
-          <h3 data-i18n="project1_title">GoDiet - Calorie Counter</h3>
-          <p data-i18n="project1_desc">App de iOS para seguimiento nutricional y pérdida de peso, destacada por usar IA para simplificar el registro de alimentos bajo el enfoque Eat better, not less. Disponible en App Store.</p>
-          <ul class="project-list">
-            <li data-i18n="project1_bullet_1">Registro de alimentos asistido por IA.</li>
-            <li data-i18n="project1_bullet_2">Seguimiento nutricional y objetivo de pérdida de peso.</li>
-            <li data-i18n="project1_bullet_3">Enfoque de producto: Eat better, not less.</li>
-          </ul>
-          <a class="project-link" href="https://apps.apple.com/us/app/godiet-calorie-counter/id6740051259" target="_blank" rel="noopener noreferrer" data-i18n="project1_link">Ver en App Store</a>
-          <figure class="project-visual project-visual--godiet">
-            <img
-              class="project-shot"
-              src="img/project-godiet-showcase.jpg"
-              width="1280"
-              height="871"
-              alt="Captura de GoDiet en la App Store."
-              data-i18n-alt="project1_alt"
-              loading="eager"
-              decoding="async"
-            >
-            <figcaption class="project-caption" data-i18n="project_visual_caption">Captura real del producto (febrero 2026)</figcaption>
-          </figure>
+    <section class="wrap chapter career" id="trayectoria" aria-labelledby="career-heading">
+      <h2 class="eyebrow" id="career-heading" data-en="Experience">Trayectoria</h2>
+      <article class="role" id="maddogg">
+        <div>
+          <h3>Mad Dogg Athletics</h3>
+          <p class="job" lang="en">Apps &amp; Home Market Lead</p>
+          <p data-en="I lead the apps and home fitness business for Spinning® and Peak Pilates®. With StudioConnect, riders and Pilates students can follow a class on a screen right on the bike or reformer.">Dirijo el negocio de aplicaciones y entrenamiento en casa de Spinning® y Peak Pilates®. Con StudioConnect, los usuarios pueden seguir una clase en la pantalla de su bicicleta o reformer.</p>
+          <p data-en="I also built a system that brings sales, subscriptions, ad campaigns and customer reviews together. It flags changes for our team to investigate.">También desarrollé un sistema que cruza ventas, suscripciones, campañas y reseñas. Cuando detecta un cambio relevante, avisa al equipo para que investiguemos la causa.</p>
+          <a class="text-link" href="https://es.linkedin.com/pulse/soy-nostradamus-pero-esta-vez-es-muy-diferente-joel-balague-vagme" target="_blank" rel="noopener noreferrer"><span data-en="How I use AI at Mad Dogg">Cómo aplico la IA en Mad Dogg</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="gallery">
+          <div aria-live="polite">
+            <figure id="spinning">
+              <img src="img/spinning.webp" width="1136" height="887" loading="lazy" decoding="async" alt="Bicicletas Spinning con pantallas para seguir las clases." data-en-alt="Spinning bikes with screens for on-demand classes.">
+              <figcaption><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://spinning.com/pages/spinning-studioconnect">Spinning StudioConnect<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+            </figure>
+            <figure id="peakpilates">
+              <img src="img/peak-pilates.webp" width="530" height="522" loading="lazy" decoding="async" alt="Sesión guiada en un reformer de Peak Pilates." data-en-alt="A guided workout on a Peak Pilates reformer.">
+              <figcaption><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://www.peakpilates.com/pages/pilates-studio-connect">Pilates StudioConnect<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+            </figure>
+          </div>
+          <div class="gallery-controls">
+            <button type="button" class="round" aria-label="Producto anterior" data-en-label="Previous product"><svg class="icon reverse" aria-hidden="true"><use href="#next"/></svg></button>
+            <button type="button" class="round" aria-label="Producto siguiente" data-en-label="Next product"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article id="volava" class="founder">
+        <div class="funding">
+          <strong data-en="15 cities">15 ciudades</strong>
+          <span data-en="Volava in Movistar stores across Spain, 2021">Volava en tiendas Movistar de España, 2021</span>
+        </div>
+        <div>
+          <h3 data-en="From Volava to Mad&nbsp;Dogg Athletics">De Volava a Mad&nbsp;Dogg Athletics</h3>
+          <p data-en="In 2017, I sketched a bike that could stream live classes at home. Ana Roig and I co-founded Volava to build it. In 2021, we raised €2 million from Wayra, Inveready and JME Ventures and launched in Movistar stores.">En 2017 dibujé el primer boceto de una bicicleta para seguir clases en directo desde casa. Ana Roig y yo fundamos Volava para hacerla realidad. En 2021 cerramos una ronda de 2&nbsp;M€ con Wayra, Inveready y JME Ventures y llegamos a las tiendas de Movistar.</p>
+          <p data-en="In 2023, Mad Dogg Athletics acquired Volava’s operations, allowing us to keep serving our customers.">En 2023, Mad Dogg Athletics adquirió la unidad productiva de Volava y pudimos seguir dando servicio a nuestros clientes.</p>
+          <div class="links">
+            <a class="text-link" href="https://www.lavanguardia.com/economia/20200906/483329506151/volava-ciclismo-bicicleta-en-casa-clases-online-joel-balague-ana-roig.html" target="_blank" rel="noopener noreferrer">La Vanguardia<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://www.telefonica.com/es/sala-comunicacion/prensa/wayra-impulsa-el-crecimiento-de-volava-en-espana/" target="_blank" rel="noopener noreferrer">Telefónica<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://es.linkedin.com/posts/joel-balague-85030423_apreciads-tods-hace-pocos-d%C3%ADas-hemos-activity-7122180593655701506-K59i" target="_blank" rel="noopener noreferrer"><span data-en="My account">Mi experiencia</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="projects chapter" id="proyectos" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <h2 class="eyebrow" id="projects-heading" data-en="Ventures and products">Proyectos propios</h2>
+        <article class="consultancy" id="ai360layer">
+          <picture class="panorama">
+            <source media="(max-width: 700px)" srcset="img/ai360layer-mobile.webp">
+            <img src="img/ai360layer.webp" width="1859" height="846" alt="" loading="lazy">
+          </picture>
+          <div class="consultancy-copy">
+            <h3>AI360Layer</h3>
+            <p data-en="I work directly with management teams, from choosing the problem to rolling out the software. At Superwagen, for instance, we connect each vehicle sale to its costs so managers can see which deals are eating into margins.">Trabajo con equipos directivos desde la primera conversación hasta la puesta en marcha del software. En Superwagen, por ejemplo, cruzamos cada venta con el coste del vehículo para identificar qué operaciones reducen el margen.</p>
+            <a class="button solid" href="https://ai360layer.com/?lang=es#cases" data-en-href="https://ai360layer.com/?lang=en#cases" target="_blank" rel="noopener noreferrer"><span data-en="Explore case studies">Ver casos prácticos</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
         </article>
+        <section class="credentials" id="openai" aria-label="OpenAI">
+          <a class="partner" href="https://ai360layer.com/?lang=es#about" data-en-href="https://ai360layer.com/?lang=en#about" target="_blank" rel="noopener noreferrer">
+            <img src="img/openai-select-partner.svg" alt="" width="375" height="177" loading="lazy">
+            <div>
+              <small>AI360Layer</small>
+              <h3>OpenAI Select Partner</h3>
+              <span class="text-link"><span data-en="View on AI360Layer">Ver en AI360Layer</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+            </div>
+          </a>
+          <a class="certificate" href="img/openai-consultative-solutions-practitioner-certificate.pdf" target="_blank" rel="noopener noreferrer">
+            <img src="img/openai-practitioner.webp" alt="" width="660" height="467" loading="lazy">
+            <div>
+              <small data-en="Joel Balagué · Personal credential">Joel Balagué · Certificación personal</small>
+              <h3>OpenAI Consultative Solutions Practitioner</h3>
+              <span class="text-link"><span data-en="View certificate (PDF)">Ver certificado (PDF)</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+            </div>
+          </a>
+        </section>
 
-        <article class="project-card">
-          <span class="chip" data-i18n="project2_chip">AI Marketing Platform</span>
-          <h3 data-i18n="project2_title">MagicAd.ai</h3>
-          <p data-i18n="project2_desc">Plataforma de análisis de marketing impulsada por IA para marcas Shopify. Actúa como asesor de rendimiento publicitario para optimizar el ROAS.</p>
-          <ul class="project-list">
-            <li data-i18n="project2_bullet_1">Diseñada específicamente para marcas que venden con Shopify.</li>
-            <li data-i18n="project2_bullet_2">Asesor de performance para decisiones de inversión publicitaria.</li>
-            <li data-i18n="project2_bullet_3">Foco en optimización continua del retorno (ROAS).</li>
-          </ul>
-          <a class="project-link" href="https://magicad.ai" target="_blank" rel="noopener noreferrer" data-i18n="project2_link">Visitar MagicAd.ai</a>
-          <figure class="project-visual">
-            <img
-              class="project-shot"
-              src="img/project-magicad-real.png"
-              alt="Captura de la home de MagicAd.ai."
-              data-i18n-alt="project2_alt"
-              loading="eager"
-              decoding="async"
-            >
-            <figcaption class="project-caption" data-i18n="project_visual_caption">Captura real del producto (febrero 2026)</figcaption>
-          </figure>
-        </article>
+        <div class="products">
+          <article id="magicad">
+            <a class="showcase analytics" href="https://magicad.ai/demo.html?lang=es" data-en-href="https://magicad.ai/demo.html?lang=en" target="_blank" rel="noopener noreferrer">
+              <img src="img/magicad-es.webp" data-en-src="img/magicad-en.webp" alt="Probar la demo de Magicad con datos de una tienda ficticia." data-en-alt="Try the Magicad demo with sample store data." width="1100" height="840" loading="lazy">
+            </a>
+            <h3>Magicad</h3>
+            <p data-en="How much would you move from Meta to Google Ads this week? I built Magicad so Shopify merchants can compare campaign results and test a different split before spending a cent.">¿Cuánto presupuesto moverías esta semana de Meta a Google Ads? Creé Magicad para que las tiendas de Shopify puedan comparar campañas y simular el cambio antes de invertir.</p>
+            <div class="links">
+              <a class="text-link" href="https://magicad.ai/demo.html?lang=es" data-en-href="https://magicad.ai/demo.html?lang=en" target="_blank" rel="noopener noreferrer"><span data-en="Try the demo">Probar la demo</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+              <a class="text-link" href="https://apps.shopify.com/magicad" target="_blank" rel="noopener noreferrer">Shopify App Store<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </article>
+          <article id="godiet">
+            <a class="showcase nutrition" href="https://apps.apple.com/es/app/id6740051259" data-en-href="https://apps.apple.com/us/app/godiet-calorie-counter/id6740051259" target="_blank" rel="noopener noreferrer">
+              <img src="img/godiet-log.webp" alt="Ver GoDiet en la App Store." data-en-alt="View GoDiet on the App Store." width="550" height="888" loading="lazy">
+              <img src="img/godiet-camera.webp" alt="" width="550" height="866" loading="lazy">
+            </a>
+            <h3>GoDiet</h3>
+            <p data-en="I built GoDiet for iPhone and Apple Watch to make food logging as simple as taking a photo. It estimates calories and macronutrients and tracks your daily energy balance using activity from Apple Health.">Desarrollé GoDiet para iPhone y Apple Watch. A partir de una foto, estima las calorías y los macronutrientes de cada comida. Con los datos de actividad de Apple Salud, calcula el balance energético diario.</p>
+            <div class="links">
+              <a class="text-link" href="https://apps.apple.com/es/app/id6740051259" data-en-href="https://apps.apple.com/us/app/godiet-calorie-counter/id6740051259" target="_blank" rel="noopener noreferrer"><span data-en="View on the App Store">Ver en la App Store</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="linkedin" class="reveal">
-      <h2 data-i18n="linkedin_title">Últimos posts en LinkedIn</h2>
-      <p class="section-intro" data-i18n="linkedin_intro">Publico actualizaciones sobre producto, IA y growth. Aquí tienes acceso directo a mis publicaciones recientes.</p>
-
-      <div class="linkedin-grid stagger">
-        <article class="linkedin-card">
-          <span class="chip" data-i18n="linkedin_card1_chip">LinkedIn · Feed</span>
-          <h3 data-i18n="linkedin_card1_title">Actividad reciente</h3>
-          <p data-i18n="linkedin_card1_desc">Vista general con mis publicaciones más recientes.</p>
-          <a
-            class="project-link"
-            href="https://www.linkedin.com/in/joel-balague-85030423/recent-activity/all/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="linkedin_card1_link"
-          >Ver actividad</a>
-        </article>
-
-        <article class="linkedin-card">
-          <span class="chip" data-i18n="linkedin_card2_chip">LinkedIn · Posts</span>
-          <h3 data-i18n="linkedin_card2_title">Publicaciones</h3>
-          <p data-i18n="linkedin_card2_desc">Listado de posts del perfil para ver los últimos contenidos.</p>
-          <a
-            class="project-link"
-            href="https://www.linkedin.com/in/joel-balague-85030423/details/recent-activity/posts/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="linkedin_card2_link"
-          >Ver posts</a>
-        </article>
-
-        <article class="linkedin-card">
-          <span class="chip" data-i18n="linkedin_card3_chip">LinkedIn · Profile</span>
-          <h3 data-i18n="linkedin_card3_title">Perfil completo</h3>
-          <p data-i18n="linkedin_card3_desc">Acceso a mi perfil para explorar experiencia, posts y actividad.</p>
-          <a
-            class="project-link"
-            href="https://www.linkedin.com/in/joel-balague-85030423/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="linkedin_card3_link"
-          >Abrir perfil</a>
-        </article>
+    <section class="wrap chapter journal" id="linkedin" aria-labelledby="writing-heading">
+      <div class="journal-head">
+        <h2 class="eyebrow" id="writing-heading" data-en="Selected writing">Publicaciones</h2>
+        <a class="text-link" href="https://www.linkedin.com/in/joel-balague-85030423/recent-activity/all/" target="_blank" rel="noopener noreferrer"><span data-en="More on LinkedIn">Más en LinkedIn</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
+      <a class="story" href="https://es.linkedin.com/posts/joel-balague-85030423_he-montado-un-sistema-autom%C3%A1tico-de-reporting-activity-7462404267753144320-D660" target="_blank" rel="noopener noreferrer">
+        <time datetime="2026-05" data-en="May 2026">Mayo 2026</time>
+        <h3 data-en="IRIS, a daily business report you can reply to">IRIS, el informe diario al que puedes responder por correo</h3>
+        <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+      <a class="story" href="https://es.linkedin.com/pulse/soy-nostradamus-pero-esta-vez-es-muy-diferente-joel-balague-vagme" target="_blank" rel="noopener noreferrer">
+        <time datetime="2026-02-21" data-en="February 2026">Febrero 2026</time>
+        <h3 data-en="What I learned building AI tools for GoDiet and Mad Dogg">Lo que aprendí usando IA en GoDiet y Mad Dogg</h3>
+        <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+      </a>
     </section>
 
-    <section id="perfil" class="reveal">
-      <h2 data-i18n="profile_title">Perfil profesional</h2>
-      <div class="profile-content">
-        <p data-i18n="profile_text">Ingeniero Industrial y emprendedor de producto digital. Combino estrategia, ejecución y analítica para lanzar y mejorar productos iOS y plataformas de IA orientadas a negocio.</p>
-        <aside class="focus-card">
-          <h3 data-i18n="profile_focus_title">Focus areas</h3>
-          <ul class="focus-list">
-            <li data-i18n="profile_focus_1">Estrategia y ejecución de producto.</li>
-            <li data-i18n="profile_focus_2">Experiencias iOS orientadas a adopción.</li>
-            <li data-i18n="profile_focus_3">IA aplicada a decisiones de negocio.</li>
-            <li data-i18n="profile_focus_4">Analítica de crecimiento y rendimiento.</li>
-          </ul>
-        </aside>
+    <section id="contacto" class="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="eyebrow" data-en="Contact">Contacto</p>
+          <h2 id="contact-heading" data-en="Let’s talk.">Hablemos.</h2>
+          <p data-en="Tell me about the product you want to build or the business problem you’d like to solve with AI.">Cuéntame qué producto tienes en mente o qué problema de negocio quieres resolver con IA.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button solid" href="mailto:joelbalague@mac.com">joelbalague@mac.com<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="social" href="https://www.linkedin.com/in/joel-balague-85030423/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#in"/></svg><span data-en="Connect on LinkedIn">Contactar por LinkedIn</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
-    </section>
-
-    <section id="contacto" class="reveal">
-      <h2 data-i18n="contact_title">Contacto</h2>
-      <p class="section-intro" data-i18n="contact_text">Canal principal: LinkedIn. También disponible por email para colaboraciones, consultoría de producto y partnerships.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://www.linkedin.com/in/joel-balague-85030423/" target="_blank" rel="noopener noreferrer" data-i18n="cta_linkedin">Escribirme por LinkedIn</a>
-        <a class="btn secondary" href="mailto:joelbalague@mac.com?subject=Website%20contact" data-i18n="cta_email">Enviar email</a>
-      </div>
-      <p class="contact-note" data-i18n="contact_note">Disponible para colaboraciones de producto, advisory y partnerships.</p>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <span id="year"></span>
-      <span data-i18n="footer_text"> Joel Balagué · Founder · iOS &amp; AI Products</span>
+    <div class="wrap foot">
+      <a class="brand" href="#inicio" aria-label="Joel Balagué"><svg aria-hidden="true"><use href="#monogram"/></svg></a>
+      <span>© <span id="year">2026</span> Joel Balagué</span>
+      <a class="top-link" href="#inicio"><span data-en="Back to top">Volver arriba</span><svg class="icon reverse" aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
-
-  <script>
-    const i18n = {
-      es: {
-        nav_inicio: 'Inicio',
-        nav_maddogg: 'Mad Dogg',
-        nav_ai360layer: 'AI360Layer',
-        nav_proyectos: 'Proyectos',
-        nav_linkedin: 'LinkedIn',
-        nav_perfil: 'Perfil',
-        nav_contacto: 'Contacto',
-        hero_kicker: 'Founder · AI, iOS & Business Products',
-        hero_title: 'Construyo productos de IA orientados a resultados: AI360Layer, GoDiet y MagicAd.ai.',
-        hero_intro: 'Desarrollo productos digitales con enfoque práctico y medible: AI360Layer para decisiones de negocio con IA, GoDiet para seguimiento nutricional asistido por IA y MagicAd.ai para optimización de ROAS en Shopify.',
-        cta_linkedin: 'Escribirme por LinkedIn',
-        cta_email: 'Enviar email',
-        maddogg_chip: 'Mad Dogg Athletics',
-        maddogg_title: 'Apps & Home Market Lead en Mad Dogg Athletics',
-        maddogg_desc: 'Esta es mi actividad laboral principal: lidero el desarrollo del canal digital y de mercado en la categoría de Apps & Home para las marcas de referencia del grupo.',
-        maddogg_point_1: 'Gestión y crecimiento de iniciativas de producto y negocio digital.',
-        maddogg_point_2: 'Ejecución transversal entre marketing, operaciones y performance.',
-        maddogg_point_3: 'Enfoque en resultados de negocio sostenibles y de largo plazo.',
-        maddogg_logo_spinning_alt: 'Logo de Spinning.',
-        maddogg_logo_peak_alt: 'Logo de Peak Pilates.',
-        maddogg_logo_note: 'Spinning & Peak Pilates · Mad Dogg Athletics',
-        maddogg_image_spinning_alt: 'Captura de Spinning StudioConnect.',
-        maddogg_image_peak_alt: 'Captura de Peak Pilates StudioConnect.',
-        maddogg_image_spinning_caption: 'Spinning StudioConnect · Bicicletas conectadas y clases en pantalla.',
-        maddogg_image_peak_caption: 'Peak Pilates StudioConnect · Entrenamiento conectado en reformer.',
-        ai360_chip: 'AI Business Layer',
-        ai360_title: 'AI360Layer',
-        ai360_desc: 'Consultoría AI para convertir datos dispersos en decisiones accionables. Diseñamos una capa sobre las herramientas reales de la empresa para unir datos, contexto y prioridades en una cola clara de acciones.',
-        ai360_partner_title: 'OpenAI Select Partner',
-        ai360_partner_copy: 'Parte de la OpenAI Partner Network para construir, desplegar y escalar soluciones de IA de negocio de forma responsable y efectiva.',
-        ai360_partner_alt: 'Acreditación OpenAI Select Partner.',
-        ai360_credential_kicker: 'Credencial individual',
-        ai360_credential_title: 'OpenAI Consultative Solutions Practitioner',
-        ai360_credential_copy: 'Formación de OpenAI completada por Joel Balagué a través del programa de partners, centrada en casos de uso de IA orientados a negocio.',
-        ai360_credential_link: 'Ver certificado',
-        ai360_credential_alt: 'Certificado de OpenAI Consultative Solutions Practitioner otorgado a Joel Balagué.',
-        ai360_bullet_1: 'Conecta ERP, CRM, ecommerce, ads, finanzas y operaciones.',
-        ai360_bullet_2: 'Prioriza acciones con impacto en facturación, margen, caja y velocidad.',
-        ai360_bullet_3: 'Sprint de negocio AI para pasar de señales dispersas a decisiones visibles.',
-        ai360_link: 'Visitar AI360Layer',
-        ai360_alt: 'Captura de la home de AI360Layer.',
-        ai360_caption: 'Captura real del producto (mayo 2026)',
-        projects_title: 'Proyectos',
-        projects_intro: 'Además de AI360Layer, dos productos enfocados en rendimiento: salud digital en iOS y optimización de marketing para ecommerce.',
-        project1_chip: 'iOS App',
-        project1_title: 'GoDiet - Calorie Counter',
-        project1_desc: 'App de iOS para seguimiento nutricional y pérdida de peso, destacada por usar IA para simplificar el registro de alimentos bajo el enfoque Eat better, not less. Disponible en App Store.',
-        project1_bullet_1: 'Registro de alimentos asistido por IA.',
-        project1_bullet_2: 'Seguimiento nutricional y objetivo de pérdida de peso.',
-        project1_bullet_3: 'Enfoque de producto: Eat better, not less.',
-        project1_link: 'Ver en App Store',
-        project2_chip: 'AI Marketing Platform',
-        project2_title: 'MagicAd.ai',
-        project2_desc: 'Plataforma de análisis de marketing impulsada por IA para marcas Shopify. Actúa como asesor de rendimiento publicitario para optimizar el ROAS.',
-        project2_bullet_1: 'Diseñada específicamente para marcas que venden con Shopify.',
-        project2_bullet_2: 'Asesor de performance para decisiones de inversión publicitaria.',
-        project2_bullet_3: 'Foco en optimización continua del retorno (ROAS).',
-        project2_link: 'Visitar MagicAd.ai',
-        project_visual_caption: 'Captura real del producto (febrero 2026)',
-        project1_alt: 'Captura de GoDiet en la App Store.',
-        project2_alt: 'Captura de la home de MagicAd.ai.',
-        linkedin_title: 'Últimos posts en LinkedIn',
-        linkedin_intro: 'Publico actualizaciones sobre producto, IA y growth. Aquí tienes acceso directo a mis publicaciones recientes.',
-        linkedin_card1_chip: 'LinkedIn · Feed',
-        linkedin_card1_title: 'Actividad reciente',
-        linkedin_card1_desc: 'Vista general con mis publicaciones más recientes.',
-        linkedin_card1_link: 'Ver actividad',
-        linkedin_card2_chip: 'LinkedIn · Posts',
-        linkedin_card2_title: 'Publicaciones',
-        linkedin_card2_desc: 'Listado de posts del perfil para ver los últimos contenidos.',
-        linkedin_card2_link: 'Ver posts',
-        linkedin_card3_chip: 'LinkedIn · Profile',
-        linkedin_card3_title: 'Perfil completo',
-        linkedin_card3_desc: 'Acceso a mi perfil para explorar experiencia, posts y actividad.',
-        linkedin_card3_link: 'Abrir perfil',
-        profile_title: 'Perfil profesional',
-        profile_text: 'Ingeniero Industrial y emprendedor de producto digital. Combino estrategia, ejecución y analítica para lanzar y mejorar productos iOS, plataformas de IA y capas de decisión orientadas a negocio.',
-        profile_focus_title: 'Focus areas',
-        profile_focus_1: 'Estrategia y ejecución de producto.',
-        profile_focus_2: 'Experiencias iOS orientadas a adopción.',
-        profile_focus_3: 'IA aplicada a decisiones de negocio.',
-        profile_focus_4: 'Analítica de crecimiento y rendimiento.',
-        contact_title: 'Contacto',
-        contact_text: 'Canal principal: LinkedIn. También disponible por email para colaboraciones, consultoría de producto y partnerships.',
-        contact_note: 'Disponible para colaboraciones de producto, advisory y partnerships.',
-        footer_text: ' Joel Balagué · Founder · AI, iOS & Business Products'
-      },
-      en: {
-        nav_inicio: 'Home',
-        nav_maddogg: 'Mad Dogg',
-        nav_ai360layer: 'AI360Layer',
-        nav_proyectos: 'Projects',
-        nav_linkedin: 'LinkedIn',
-        nav_perfil: 'Profile',
-        nav_contacto: 'Contact',
-        hero_kicker: 'Founder · AI, iOS & Business Products',
-        hero_title: 'I build outcome-focused AI products: AI360Layer, GoDiet, and MagicAd.ai.',
-        hero_intro: 'I build practical, measurable digital products: AI360Layer for AI-assisted business decisions, GoDiet for AI-assisted nutrition tracking, and MagicAd.ai for ROAS optimization in Shopify.',
-        cta_linkedin: 'Message me on LinkedIn',
-        cta_email: 'Send email',
-        maddogg_chip: 'Mad Dogg Athletics',
-        maddogg_title: 'Apps & Home Market Lead at Mad Dogg Athletics',
-        maddogg_desc: 'This is my main professional activity: I lead digital channel and market development for the Apps & Home category across the group flagship brands.',
-        maddogg_point_1: 'Ownership of digital product and business growth initiatives.',
-        maddogg_point_2: 'Cross-functional execution across marketing, operations, and performance.',
-        maddogg_point_3: 'Focus on long-term and sustainable business outcomes.',
-        maddogg_logo_spinning_alt: 'Spinning logo.',
-        maddogg_logo_peak_alt: 'Peak Pilates logo.',
-        maddogg_logo_note: 'Spinning & Peak Pilates · Mad Dogg Athletics',
-        maddogg_image_spinning_alt: 'Spinning StudioConnect screenshot.',
-        maddogg_image_peak_alt: 'Peak Pilates StudioConnect screenshot.',
-        maddogg_image_spinning_caption: 'Spinning StudioConnect · Connected bikes and on-screen classes.',
-        maddogg_image_peak_caption: 'Peak Pilates StudioConnect · Connected reformer training.',
-        ai360_chip: 'AI Business Layer',
-        ai360_title: 'AI360Layer',
-        ai360_desc: 'AI consulting to turn scattered data into actionable decisions. We design a layer on top of a company\u0027s real tools to connect data, context, and priorities into a clear action queue.',
-        ai360_partner_title: 'OpenAI Select Partner',
-        ai360_partner_copy: 'Part of the OpenAI Partner Network, building, deploying, and scaling business AI solutions responsibly and effectively.',
-        ai360_partner_alt: 'OpenAI Select Partner recognition.',
-        ai360_credential_kicker: 'Individual credential',
-        ai360_credential_title: 'OpenAI Consultative Solutions Practitioner',
-        ai360_credential_copy: 'OpenAI partner-program training completed by Joel Balagué, focused on business-led AI use cases.',
-        ai360_credential_link: 'View credential',
-        ai360_credential_alt: 'OpenAI Consultative Solutions Practitioner credential awarded to Joel Balagué.',
-        ai360_bullet_1: 'Connects ERP, CRM, ecommerce, ads, finance, and operations.',
-        ai360_bullet_2: 'Prioritizes actions with impact on revenue, margin, cash, and speed.',
-        ai360_bullet_3: 'AI business sprint to move from scattered signals to visible decisions.',
-        ai360_link: 'Visit AI360Layer',
-        ai360_alt: 'Screenshot of AI360Layer homepage.',
-        ai360_caption: 'Real product screenshot (May 2026)',
-        projects_title: 'Projects',
-        projects_intro: 'Beyond AI360Layer, two products focused on performance: digital health on iOS and marketing optimization for ecommerce.',
-        project1_chip: 'iOS App',
-        project1_title: 'GoDiet - Calorie Counter',
-        project1_desc: 'iOS app for nutrition tracking and weight loss, using AI to simplify food logging with an Eat better, not less approach. Available on the App Store.',
-        project1_bullet_1: 'AI-assisted food logging.',
-        project1_bullet_2: 'Nutrition tracking and weight-loss goals.',
-        project1_bullet_3: 'Product approach: Eat better, not less.',
-        project1_link: 'View on App Store',
-        project2_chip: 'AI Marketing Platform',
-        project2_title: 'MagicAd.ai',
-        project2_desc: 'AI-powered marketing analytics platform for Shopify brands. It works as an ad performance advisor to improve ROAS.',
-        project2_bullet_1: 'Built specifically for brands running on Shopify.',
-        project2_bullet_2: 'Performance advisor for better advertising investment decisions.',
-        project2_bullet_3: 'Focused on continuous return optimization (ROAS).',
-        project2_link: 'Visit MagicAd.ai',
-        project_visual_caption: 'Real product screenshot (February 2026)',
-        project1_alt: 'Screenshot of GoDiet on Apple App Store.',
-        project2_alt: 'Screenshot of MagicAd.ai homepage.',
-        linkedin_title: 'Latest LinkedIn posts',
-        linkedin_intro: 'I share updates about product, AI, and growth. Here is direct access to my recent publications.',
-        linkedin_card1_chip: 'LinkedIn · Feed',
-        linkedin_card1_title: 'Recent activity',
-        linkedin_card1_desc: 'Overview of my most recent LinkedIn publications.',
-        linkedin_card1_link: 'View activity',
-        linkedin_card2_chip: 'LinkedIn · Posts',
-        linkedin_card2_title: 'Posts',
-        linkedin_card2_desc: 'Profile posts list to check the latest published content.',
-        linkedin_card2_link: 'View posts',
-        linkedin_card3_chip: 'LinkedIn · Profile',
-        linkedin_card3_title: 'Full profile',
-        linkedin_card3_desc: 'Open my profile to explore experience, posts, and activity.',
-        linkedin_card3_link: 'Open profile',
-        profile_title: 'Professional profile',
-        profile_text: 'Industrial Engineer and digital product founder. I combine strategy, execution, and analytics to launch and improve iOS products, AI platforms, and business decision layers.',
-        profile_focus_title: 'Focus areas',
-        profile_focus_1: 'Product strategy and execution.',
-        profile_focus_2: 'iOS experiences built for adoption.',
-        profile_focus_3: 'AI applied to business decisions.',
-        profile_focus_4: 'Growth and performance analytics.',
-        contact_title: 'Contact',
-        contact_text: 'Primary channel: LinkedIn. Also available by email for collaborations, product advisory, and partnerships.',
-        contact_note: 'Open to product collaborations, advisory work, and partnerships.',
-        footer_text: ' Joel Balagué · Founder · AI, iOS & Business Products'
-      }
-    };
-
-    const seo = {
-      es: {
-        title: 'Joel Balagué · AI360Layer, GoDiet y MagicAd.ai',
-        description: 'Founder de AI360Layer, OpenAI Select Partner, GoDiet y MagicAd.ai: productos de IA orientados a resultados medibles y decisiones de negocio.',
-        ogTitle: 'Joel Balagué · AI360Layer, GoDiet y MagicAd.ai',
-        ogDescription: 'Productos de IA, iOS y marketing orientados a resultados medibles y decisiones de negocio.',
-        twitterTitle: 'Joel Balagué · AI360Layer, GoDiet y MagicAd.ai',
-        twitterDescription: 'Productos de IA, iOS y marketing orientados a resultados medibles y decisiones de negocio.'
-      },
-      en: {
-        title: 'Joel Balagué · AI360Layer, GoDiet and MagicAd.ai',
-        description: 'Founder of AI360Layer, an OpenAI Select Partner, GoDiet, and MagicAd.ai: AI products focused on measurable outcomes and business decisions.',
-        ogTitle: 'Joel Balagué · AI360Layer, GoDiet and MagicAd.ai',
-        ogDescription: 'AI, iOS, and marketing products focused on measurable outcomes and business decisions.',
-        twitterTitle: 'Joel Balagué · AI360Layer, GoDiet and MagicAd.ai',
-        twitterDescription: 'AI, iOS, and marketing products focused on measurable outcomes and business decisions.'
-      }
-    };
-
-    const legacyHashMap = {
-      '#servicios': '#proyectos',
-      '#zona': '#perfil',
-      '#fuentes': '#contacto'
-    };
-
-    const langButtons = document.querySelectorAll('.lang-btn');
-
-    function applyLanguage(lang) {
-      const bundle = i18n[lang] || i18n.es;
-      document.documentElement.lang = lang;
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (bundle[key]) {
-          el.textContent = bundle[key];
-        }
-      });
-
-      document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
-        const key = el.getAttribute('data-i18n-alt');
-        if (bundle[key]) {
-          el.setAttribute('alt', bundle[key]);
-        }
-      });
-
-      const seoBundle = seo[lang] || seo.es;
-      document.title = seoBundle.title;
-      document.getElementById('meta-description').setAttribute('content', seoBundle.description);
-      document.getElementById('meta-og-title').setAttribute('content', seoBundle.ogTitle);
-      document.getElementById('meta-og-description').setAttribute('content', seoBundle.ogDescription);
-      document.getElementById('meta-twitter-title').setAttribute('content', seoBundle.twitterTitle);
-      document.getElementById('meta-twitter-description').setAttribute('content', seoBundle.twitterDescription);
-
-      langButtons.forEach((button) => {
-        const isActive = button.getAttribute('data-lang') === lang;
-        button.classList.toggle('active', isActive);
-        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      });
-
-      localStorage.setItem('portfolio_lang', lang);
-    }
-
-    function normalizeLegacyHash() {
-      const mapped = legacyHashMap[window.location.hash];
-      if (!mapped) {
-        return;
-      }
-
-      if (history.replaceState) {
-        history.replaceState(null, '', mapped);
-      } else {
-        window.location.hash = mapped;
-      }
-    }
-
-    function secureExternalLinks() {
-      document.querySelectorAll('a[href^="http"]').forEach((link) => {
-        try {
-          const url = new URL(link.href);
-          if (url.host && url.host !== window.location.host) {
-            link.target = '_blank';
-            const rel = new Set((link.getAttribute('rel') || '').split(' ').filter(Boolean));
-            rel.add('noopener');
-            rel.add('noreferrer');
-            link.setAttribute('rel', Array.from(rel).join(' '));
-          }
-        } catch (error) {
-          // Ignore invalid URLs.
-        }
-      });
-    }
-
-    normalizeLegacyHash();
-    secureExternalLinks();
-
-    const savedLang = localStorage.getItem('portfolio_lang');
-    const initialLang = savedLang === 'en' || savedLang === 'es' ? savedLang : 'es';
-    applyLanguage(initialLang);
-
-    langButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const lang = button.getAttribute('data-lang');
-        if (lang === 'es' || lang === 'en') {
-          applyLanguage(lang);
-        }
-      });
-    });
-
-    window.addEventListener('hashchange', normalizeLegacyHash);
-
-    document.getElementById('year').textContent = '© ' + new Date().getFullYear();
-    document.body.classList.add('ready');
-  </script>
 </body>
 </html>
